@@ -1,0 +1,4349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClashMarket - Buy & Sell Clash of Clans Accounts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --secondary-light: #fbbf24;
+            --dark: #1e293b;
+            --dark-light: #334155;
+            --light: #f8fafc;
+            --light-gray: #e2e8f0;
+            --medium-gray: #94a3b8;
+            --dark-gray: #475569;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+            --border-radius-lg: 16px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --header-height: 60px;
+            --sidebar-width: 85%;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        input, select, textarea {
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .menu-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            margin-right: 8px;
+            background-color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--dark);
+            z-index: 1001;
+            transition: var(--transition);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--dark-light);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .close-sidebar {
+            background: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-sidebar:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            color: white;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background-color: var(--dark-light);
+        }
+
+        .menu-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .menu-dropdown {
+            margin-bottom: 0.5rem;
+        }
+
+        .dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .dropdown-arrow {
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: var(--dark-light);
+        }
+
+        .dropdown-content.active {
+            max-height: 500px;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1.25rem 0.75rem 3rem;
+            color: white;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .logout-item {
+            margin-top: auto;
+            border-top: 1px solid var(--dark-light);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: var(--header-height);
+            padding: 1rem;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Cards */
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .carousel-inner {
+            display: flex;
+            width: 500%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            width: 20%;
+            height: 100%;
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+
+        .carousel-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 80%;
+        }
+
+        .carousel-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .carousel-content p {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 2;
+        }
+
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-indicator.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .carousel-control:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .carousel-control.prev {
+            left: 1rem;
+        }
+
+        .carousel-control.next {
+            right: 1rem;
+        }
+
+        /* Listings */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .listing-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .listing-details {
+            padding: 1.25rem;
+        }
+
+        .listing-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .listing-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .listing-price {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.25rem;
+        }
+
+        .listing-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background-color: var(--light-gray);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+        }
+
+        .listing-seller {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .seller-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            margin-right: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: var(--border-radius-sm);
+            background-color: var(--light-gray);
+            border: 1px solid transparent;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background-color: white;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            gap: 0.5rem;
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--medium-gray);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #0da271;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--border-radius-lg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 1.5rem 0;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            font-size: 1.5rem;
+            color: var(--medium-gray);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background-color: var(--light-gray);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: none;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--medium-gray);
+        }
+
+        .tab.active {
+            border-bottom-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* AI Assistant */
+        .ai-panel {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .ai-messages {
+            flex: 1;
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 0.875rem 1rem;
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+            background-color: var(--light-gray);
+            color: var(--dark);
+            border-bottom-left-radius: 4px;
+        }
+
+        .ai-input {
+            display: flex;
+            padding: 1.25rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .ai-input input {
+            flex: 1;
+            padding: 0.875rem;
+            border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+            background-color: var(--light-gray);
+            border: 1px solid transparent;
+        }
+
+        .ai-input input:focus {
+            border-color: var(--primary);
+            background-color: white;
+        }
+
+        .ai-input button {
+            padding: 0.875rem 1.25rem;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+        }
+
+        .suggested-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .suggestion {
+            background-color: var(--light-gray);
+            padding: 0.5rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .suggestion:hover {
+            background-color: var(--medium-gray);
+            color: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 0.5rem;
+        }
+
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .page-item.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+         /* Filters */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .kpi-label {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        .table th, .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .table th {
+            background-color: var(--light-gray);
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            gap: 0.375rem;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d1edff;
+            color: #0c5460;
+        }
+
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-archived {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+
+        .status-suspended {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+
+        .gap-1 {
+            gap: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Image Upload */
+        .image-upload {
+            border: 2px dashed var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .image-upload i {
+            font-size: 3rem;
+            color: var(--medium-gray);
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(220, 53, 69, 0.8);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Seller Info */
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+
+        .seller-avatar-large {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .seller-details h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .seller-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+        }
+
+        /* Account Details */
+        .account-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            background-color: var(--light-gray);
+            padding: 1rem;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            :root {
+                --sidebar-width: 320px;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            .modal {
+                max-width: 600px;
+            }
+
+            .carousel {
+                height: 450px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .header {
+                padding: 0 1.5rem;
+            }
+
+            .main-content {
+                padding: 2rem;
+            }
+
+            .carousel {
+                height: 500px;
+            }
+        }
+
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--secondary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+         /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 2000;
+            max-width: 350px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .notification-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .notification-close {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        .notification-info {
+            border-left: 4px solid var(--info);
+        }
+        .notification-success {
+            border-left: 4px solid var(--success);
+        }
+        .notification-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Typing Effect */
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+        }
+
+        .typing-effect.typing {
+            border-right: 2px solid white;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-swords"></i>
+            </div>
+            <span class="logo-text">Clash Of Clans Buy&Sell</span>
+        </div>
+        <div class="header-actions">
+            <div class="user-avatar" id="userAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-swords"></i>
+                </div>
+                <span class="logo-text">ClashMarket</span>
+            </div>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-menu" id="sidebarMenu">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+<main class="main-content">
+        <!-- Browse Listings View -->
+        <section class="view active" id="browseListings">
+            <div class="container">
+                
+                <!-- Carousel -->
+                <div class="carousel" id="carousel">
+                    <div class="carousel-inner" id="carouselInner">
+                        <!-- Carousel slides will be populated by JavaScript -->
+                    </div>
+                    <div class="carousel-control prev" id="prevSlide">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-control next" id="nextSlide">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <!-- Carousel indicators will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Search and Filters -->
+                <div class="card mb-2">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search accounts...">
+                    </div>
+                    <div class="filters">
+                        <div class="form-group">
+                            <label class="form-label" for="townHallFilter">Town Hall</label>
+                            <select class="form-control" id="townHallFilter">
+                                <option value="">Any Level</option>
+                                <option value="TH9">TH9</option>
+                                <option value="TH10">TH10</option>
+                                <option value="TH11">TH11</option>
+                                <option value="TH12">TH12</option>
+                                <option value="TH13">TH13</option>
+                                <option value="TH14">TH14</option>
+                                <option value="TH15">TH15</option>
+                                <option value="TH16">TH16</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="maxPriceFilter">Max Price ($)</label>
+                            <input type="number" class="form-control" id="maxPriceFilter" placeholder="No limit">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="sortBy">Sort By</label>
+                            <select class="form-control" id="sortBy">
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="town-hall">Town Hall Level</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-block" id="clearFilters">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </button>
+                </div>
+
+                <!-- Listings Grid -->
+                <div class="listings-grid" id="listingsGrid">
+                    <!-- Listings will be populated by JavaScript -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Views -->
+        <section class="view" id="overview">
+            <div class="container">
+                <h1>Dashboard Overview</h1>
+                <div class="dashboard-cards" id="kpiCards">
+                    <!-- KPI cards will be populated by JavaScript -->
+                </div>
+                <div class="card">
+                    <h2>Recent Activity</h2>
+                    <div id="recentActivity">
+                        <!-- Recent activity will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="listingsManagement">
+            <div class="container">
+                <h1>Listings Management</h1>
+                <div class="table-responsive">
+                    <table class="table" id="listingsTable">
+                        <!-- Table will be populated by JavaScript -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="uploadAccount">
+            <div class="container">
+                <h1>Sell Your Account</h1>
+                <p class="mb-2">Fill in all details about your Clash of Clans account</p>
+                <div class="card">
+                    <form id="uploadForm">
+                        <div class="form-group">
+                            <label class="form-label">Account Images</label>
+                            <div class="image-upload" id="imageUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <p class="text-small">PNG, JPG, GIF up to 10MB</p>
+                                <input type="file" id="accountImages" accept="image/*" multiple class="hidden">
+                            </div>
+                            <div class="image-preview" id="imagePreview"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="accountTitle">Account Title</label>
+                            <input type="text" class="form-control" id="accountTitle" placeholder="e.g., Max TH12 with 65/65/40 Heroes" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="townHall">Town Hall Level</label>
+                            <select class="form-control" id="townHall" required>
+                                <option value="">Select Town Hall</option>
+                                <option value="TH9">TH9</option>
+                                <option value="TH10">TH10</option>
+                                <option value="TH11">TH11</option>
+                                <option value="TH12">TH12</option>
+                                <option value="TH13">TH13</option>
+                                <option value="TH14">TH14</option>
+                                <option value="TH15">TH15</option>
+                                <option value="TH16">TH16</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="accountPrice">Price ($)</label>
+                            <input type="number" class="form-control" id="accountPrice" min="0" step="0.01" placeholder="e.g., 249.99" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="accountDescription">Description</label>
+                            <textarea class="form-control" id="accountDescription" rows="4" placeholder="Describe your account in detail..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="accountTags">Tags</label>
+                            <input type="text" class="form-control" id="accountTags" placeholder="e.g., maxed, war-focused, engineered">
+                            <small>Separate tags with commas</small>
+                        </div>
+
+                        <h3 class="mt-2">Account Details</h3>
+
+                        <div class="account-details">
+                            <div class="form-group">
+                                <label class="form-label" for="heroKing">Barbarian King Level</label>
+                                <input type="number" class="form-control" id="heroKing" min="0" max="80" placeholder="e.g., 65">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="heroQueen">Archer Queen Level</label>
+                                <input type="number" class="form-control" id="heroQueen" min="0" max="80" placeholder="e.g., 65">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="heroWarden">Grand Warden Level</label>
+                                <input type="number" class="form-control" id="heroWarden" min="0" max="50" placeholder="e.g., 40">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="heroRoyal">Royal Champion Level</label>
+                                <input type="number" class="form-control" id="heroRoyal" min="0" max="30" placeholder="e.g., 25">
+                            </div>
+                        </div>
+
+                        <div class="account-details">
+                            <div class="form-group">
+                                <label class="form-label" for="troopLevel">Average Troop Level</label>
+                                <input type="number" class="form-control" id="troopLevel" min="1" max="12" placeholder="e.g., 10">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="defenseLevel">Average Defense Level</label>
+                                <input type="number" class="form-control" id="defenseLevel" min="1" max="15" placeholder="e.g., 12">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="warStars">War Stars</label>
+                                <input type="number" class="form-control" id="warStars" min="0" placeholder="e.g., 1200">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="trophies">Trophies</label>
+                                <input type="number" class="form-control" id="trophies" min="0" placeholder="e.g., 4800">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="accountHistory">Account History</label>
+                            <textarea class="form-control" id="accountHistory" rows="3" placeholder="Any notable history, achievements, or special features..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="transferMethod">Transfer Method</label>
+                            <select class="form-control" id="transferMethod">
+                                <option value="supercell">Supercell ID</option>
+                                <option value="google">Google Play</option>
+                                <option value="gamecenter">Game Center</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block mt-2">
+                            <i class="fas fa-upload"></i> List Account for Sale
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="security">
+            <div class="container">
+                <h1>Security Settings</h1>
+                <div class="card mb-2">
+                    <h2>Change Password</h2>
+                    <form id="changePasswordForm">
+                        <div class="form-group">
+                            <label class="form-label" for="currentPassword">Current Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="currentPassword" required>
+                                <button type="button" class="password-toggle" id="toggleCurrentPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="newPassword">New Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="newPassword" required>
+                                <button type="button" class="password-toggle" id="toggleNewPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="confirmPassword" required>
+                                <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Change Password</button>
+                    </form>
+                </div>
+                <div class="card mb-2">
+                    <h2>Two-Factor Authentication</h2>
+                    <div class="d-flex justify-between align-center">
+                        <div>
+                            <h4>Two-factor authentication is <span id="twoFactorStatus">disabled</span></h4>
+                            <p>Add an extra layer of security to your account</p>
+                        </div>
+                        <button class="btn btn-outline" id="toggleTwoFactor">Enable 2FA</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Active Sessions</h2>
+                    <div id="sessionsList">
+                        <!-- Sessions will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="view" id="aiAssistant">
+            <div class="container">
+                <h1>AI Assistant</h1>
+                <p class="mb-2">Get help with buying, selling, or managing your Clash of Clans accounts</p>
+                <div class="ai-panel">
+                    <div class="ai-header">
+                        <h3>ClashMarket Assistant</h3>
+                    </div>
+                    <div class="ai-messages" id="aiMessages">
+                        <div class="message assistant">
+                            Hello! I'm your ClashMarket assistant. How can I help you with buying, selling, or managing accounts today?
+                        </div>
+                    </div>
+                    <div class="suggested-questions">
+                        <div class="suggestion" data-question="How do I safely buy an account?">How do I safely buy an account?</div>
+                        <div class="suggestion" data-question="What should I check when approving a new listing?">What should I check when approving a new listing?</div>
+                        <div class="suggestion" data-question="How to reset my password?">How to reset my password?</div>
+                        <div class="suggestion" data-question="What makes an account valuable?">What makes an account valuable?</div>
+                    </div>
+                    <div class="ai-input">
+                        <input type="text" id="aiInput" placeholder="Ask me anything about ClashMarket...">
+                        <button id="sendAiMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="view" id="settings">
+            <div class="container">
+                <h1>Account Settings</h1>
+                <div class="card">
+                    <form id="settingsForm">
+                        <div class="form-group">
+                            <label class="form-label" for="profileName">Display Name</label>
+                            <input type="text" class="form-control" id="profileName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profileEmail">Email</label>
+                            <input type="email" class="form-control" id="profileEmail">
+                        </div>
+                        <div class="form-group">
+                            <div class="d-flex justify-between align-center">
+                                <div>
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive updates about your listings and marketplace activity</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="language">Language</label>
+                            <select class="form-control" id="language">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </form>
+                </div>
+                <div class="card mt-2">
+                    <h2>Danger Zone</h2>
+                    <p class="mb-1">Once you delete your account, there is no going back. Please be certain.</p>
+                    <button class="btn btn-danger" id="deleteAccount">
+                        <i class="fas fa-trash"></i> Delete Account
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin-specific Views -->
+        <section class="view" id="adminPanel">
+            <div class="container">
+                <h1>Admin Panel</h1>
+                <div class="dashboard-cards">
+                    <div class="kpi-card">
+                        <i class="fas fa-users" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Total Users</h3>
+                        <div class="kpi-value" id="totalUsers">0</div>
+                        <div class="kpi-label">Registered users</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-clock" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Pending Listings</h3>
+                        <div class="kpi-value" id="pendingListings">0</div>
+                        <div class="kpi-label">Awaiting approval</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Revenue</h3>
+                        <div class="kpi-value" id="revenue">$0</div>
+                        <div class="kpi-label">This month</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="userManagement">
+            <div class="container">
+                <h1>User Management</h1>
+                <div class="table-responsive">
+                    <table class="table" id="usersTable">
+                        <!-- Users table will be populated by JavaScript -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="approvalAccounts">
+            <div class="container">
+                <h1>Pending Account Approvals</h1>
+                <div class="table-responsive">
+                    <table class="table" id="approvalTable">
+                        <!-- Approval table will be populated by JavaScript -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="archivedAccounts">
+            <div class="container">
+                <h1>Archived Accounts</h1>
+                <div class="table-responsive">
+                    <table class="table" id="archivedTable">
+                        <!-- Archived table will be populated by JavaScript -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="auditLogs">
+            <div class="container">
+                <h1>Audit Logs</h1>
+                <div class="card">
+                    <div id="auditLogsList">
+                        <!-- Audit logs will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="systemSettings">
+            <div class="container">
+                <h1>System Settings</h1>
+                <div class="card">
+                    <form id="systemSettingsForm">
+                        <div class="form-group">
+                            <label class="form-label" for="siteName">Site Name</label>
+                            <input type="text" class="form-control" id="siteName" value="ClashMarket">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="siteDescription">Site Description</label>
+                            <textarea class="form-control" id="siteDescription" rows="3">The premier marketplace for Clash of Clans accounts</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="commissionRate">Commission Rate (%)</label>
+                            <input type="number" class="form-control" id="commissionRate" min="0" max="50" step="0.1" value="5">
+                        </div>
+                        <div class="form-group">
+                            <div class="d-flex justify-between align-center">
+                                <div>
+                                    <h4>Registration Open</h4>
+                                    <p>Allow new users to register on the platform</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="registrationOpen" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+     <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Login to ClashMarket</h2>
+                <button class="close-modal" id="closeLoginModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab active" data-tab="user-login">User Login</button>
+                    <button class="tab" data-tab="admin-login">Admin Login</button>
+                </div>
+                
+                <div class="tab-content active" id="user-login">
+                    <form id="userLoginForm">
+                        <div class="form-group">
+                            <label class="form-label" for="userEmail">Email</label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="userPassword">Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="userPassword" required>
+                                <button type="button" class="password-toggle" id="toggleUserPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block mb-1">Login</button>
+                        <div class="text-center">
+                            <a href="#" id="showSignup">Don't have an account? Sign up</a>
+                        </div>
+                        <div class="text-center mt-1">
+                            <a href="#" id="forgotPasswordUser">Forgot your password?</a>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="tab-content" id="admin-login">
+                    <form id="adminLoginForm">
+                        <div class="form-group">
+                            <label class="form-label" for="adminEmail">Email</label>
+                            <input type="email" class="form-control" id="adminEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="adminPassword">Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="adminPassword" required>
+                                <button type="button" class="password-toggle" id="toggleAdminPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        <div class="text-center mt-1">
+                            <a href="#" id="forgotPasswordAdmin">Forgot your password?</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Sign Up for ClashMarket</h2>
+                <button class="close-modal" id="closeSignupModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label class="form-label" for="signupUsername">Username</label>
+                        <input type="text" class="form-control" id="signupUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signupEmail">Email</label>
+                        <input type="email" class="form-control" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signupPassword">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-control" id="signupPassword" required>
+                            <button type="button" class="password-toggle" id="toggleSignupPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirmSignupPassword">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-control" id="confirmSignupPassword" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmSignupPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mb-1">Sign Up</button>
+                    <div class="text-center">
+                        <a href="#" id="showLogin">Already have an account? Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+     <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgotPasswordModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Reset Your Password</h2>
+                <button class="close-modal" id="closeForgotPasswordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="forgotPasswordStep1">
+                    <p>Enter your email address and we'll send you a code to reset your password.</p>
+                    <form id="forgotPasswordForm">
+                        <div class="form-group">
+                            <label class="form-label" for="forgotPasswordEmail">Email</label>
+                            <input type="email" class="form-control" id="forgotPasswordEmail" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Reset Code</button>
+                    </form>
+                </div>
+                <div id="forgotPasswordStep2" class="hidden">
+                    <p>Enter the code we sent to your email and your new password.</p>
+                    <form id="resetPasswordForm">
+                        <div class="form-group">
+                            <label class="form-label" for="resetCode">Reset Code</label>
+                            <input type="text" class="form-control" id="resetCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="newPasswordReset">New Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="newPasswordReset" required>
+                                <button type="button" class="password-toggle" id="toggleNewPasswordReset">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+                            <div class="input-with-icon">
+                                <input type="password" class="form-control" id="confirmNewPassword" required>
+                                <button type="button" class="password-toggle" id="toggleConfirmNewPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Reset Password</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- Listing Detail Modal -->
+    <div class="modal-overlay" id="listingDetailModal">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="listingDetailTitle">Listing Details</h2>
+                <button class="close-modal" id="closeListingModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="listingDetailContent">
+                    <!-- Listing details will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="contactSeller">
+                    <i class="fas fa-comment"></i> Contact Seller
+                </button>
+                <button class="btn btn-outline" id="closeListingDetail">Close</button>
+            </div>
+        </div>
+    </div>
+<script>
+        // Application State
+        const state = {
+            currentUser: null,
+            currentView: 'browseListings',
+            listings: [],
+            users: [],
+            auditLogs: [],
+            currentPage: 1,
+            itemsPerPage: 6,
+            filteredListings: [],
+            searchTerm: '',
+            filters: {
+                townHall: '',
+                maxPrice: '',
+                sortBy: 'newest'
+            },
+            twoFactorEnabled: false,
+            uploadedImages: [],
+            resetCodes: {},
+            aiResponses: {
+                'safely buy': 'Always check seller reputation, request recent screenshots, use only payment methods you trust, and never share device passwords. If available, ask the seller to stream or video-call account handover.',
+                'approving a new listing': 'Verify the listing images, check town hall level matches description, check seller history and flags, and ensure price matches market ranges. Flag suspicious or duplicate entries.',
+                'reset my password': 'Click "Forgot your password?" on the login modal — follow the steps to receive a reset code (mocked locally). For production use, this should be sent by email from the server.',
+                'town hall': 'Town Hall level determines the maximum buildings, troops, and defenses available. Higher TH levels generally have more value but also higher prices.',
+                'sell account': 'To sell an account, go to your dashboard and click "Upload Account". Provide clear images, accurate details, and set a fair price based on market rates.',
+                'safe transaction': 'Use the platform\'s escrow service if available, verify account details before payment, and keep all communication within ClashMarket for dispute resolution.',
+                'account value': 'Account value depends on TH level, hero levels, troop levels, defenses, and rare items. Maxed accounts with high hero levels command premium prices.',
+                'rushed base': 'A rushed base has high TH level but low-level defenses and troops. These are generally worth less than properly maxed accounts.',
+                'war base': 'War-focused accounts typically have strong defenses, high-level heroes, and optimized base layouts. These may command higher prices for serious players.',
+                'seller reputation': 'Check the seller\'s rating, review history, and how long they\'ve been on the platform. Established sellers with positive feedback are generally more trustworthy.',
+                'payment method': 'Use secure payment methods with buyer protection. Avoid direct transfers or gift cards which offer no recourse if issues arise.',
+                'account transfer': 'After purchase, the seller should provide login details. Immediately change the password, enable 2FA if available, and update recovery information.',
+                'hero levels': 'Hero levels significantly impact account value. High-level heroes (especially Archer Queen and Grand Warden) are highly sought after.',
+                'legend league': 'Accounts that have reached Legend League typically command higher prices due to the skill and dedication required.'
+            },
+            carouselImages: [
+                {
+                    src: 'https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80',
+                    title: 'Max TH15 Accounts',
+                    description: 'Fully maxed accounts with all heroes and troops at maximum level'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'War-Focused Bases',
+                    description: 'Accounts optimized for clan wars with proven defensive records'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80',
+                    title: 'Legend League Players',
+                    description: 'Accounts that have reached the highest competitive league'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Engineered Bases',
+                    description: 'Strategic bases with optimized war weight for competitive advantage'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Rare Skins & Scenery',
+                    description: 'Accounts with exclusive hero skins and seasonal scenery'
+                }
+            ],
+            carouselInterval: null,
+            currentSlide: 0
+        };
+        
+        // DOM Elements
+        const elements = {
+            menuToggle: document.getElementById('menuToggle'),
+            sidebar: document.getElementById('sidebar'),
+            closeSidebar: document.getElementById('closeSidebar'),
+            overlay: document.getElementById('overlay'),
+            sidebarMenu: document.getElementById('sidebarMenu'),
+            userAvatar: document.getElementById('userAvatar'),
+            mainContent: document.querySelector('.main-content'),
+            views: document.querySelectorAll('.view'),
+            loginModal: document.getElementById('loginModal'),
+            closeLoginModal: document.getElementById('closeLoginModal'),
+            userLoginForm: document.getElementById('userLoginForm'),
+            adminLoginForm: document.getElementById('adminLoginForm'),
+            signupModal: document.getElementById('signupModal'),
+            closeSignupModal: document.getElementById('closeSignupModal'),
+            signupForm: document.getElementById('signupForm'),
+            showSignup: document.getElementById('showSignup'),
+            showLogin: document.getElementById('showLogin'),
+            listingsGrid: document.getElementById('listingsGrid'),
+            pagination: document.getElementById('pagination'),
+            searchInput: document.getElementById('searchInput'),
+            townHallFilter: document.getElementById('townHallFilter'),
+            maxPriceFilter: document.getElementById('maxPriceFilter'),
+            sortBy: document.getElementById('sortBy'),
+            clearFilters: document.getElementById('clearFilters'),
+            listingDetailModal: document.getElementById('listingDetailModal'),
+            closeListingModal: document.getElementById('closeListingModal'),
+            listingDetailTitle: document.getElementById('listingDetailTitle'),
+            listingDetailContent: document.getElementById('listingDetailContent'),
+            closeListingDetail: document.getElementById('closeListingDetail'),
+            contactSeller: document.getElementById('contactSeller'),
+            aiMessages: document.getElementById('aiMessages'),
+            aiInput: document.getElementById('aiInput'),
+            sendAiMessage: document.getElementById('sendAiMessage'),
+            suggestions: document.querySelectorAll('.suggestion'),
+            uploadForm: document.getElementById('uploadForm'),
+            imageUpload: document.getElementById('imageUpload'),
+            accountImages: document.getElementById('accountImages'),
+            imagePreview: document.getElementById('imagePreview'),
+            changePasswordForm: document.getElementById('changePasswordForm'),
+            toggleTwoFactor: document.getElementById('toggleTwoFactor'),
+            twoFactorStatus: document.getElementById('twoFactorStatus'),
+            settingsForm: document.getElementById('settingsForm'),
+            deleteAccount: document.getElementById('deleteAccount'),
+            forgotPasswordModal: document.getElementById('forgotPasswordModal'),
+            closeForgotPasswordModal: document.getElementById('closeForgotPasswordModal'),
+            forgotPasswordForm: document.getElementById('forgotPasswordForm'),
+            resetPasswordForm: document.getElementById('resetPasswordForm'),
+            forgotPasswordStep1: document.getElementById('forgotPasswordStep1'),
+            forgotPasswordStep2: document.getElementById('forgotPasswordStep2'),
+            forgotPasswordUser: document.getElementById('forgotPasswordUser'),
+            forgotPasswordAdmin: document.getElementById('forgotPasswordAdmin'),
+            carousel: document.getElementById('carousel'),
+            carouselInner: document.getElementById('carouselInner'),
+            carouselIndicators: document.getElementById('carouselIndicators'),
+            prevSlide: document.getElementById('prevSlide'),
+            nextSlide: document.getElementById('nextSlide')
+        };
+        
+         // Initialize the application
+        function init() {
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize data
+            initializeData();
+            
+            // Render initial UI
+            renderSidebar();
+            renderListings();
+            renderCarousel();
+            updateUI();
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Sidebar toggle - only works if user is logged in
+            elements.menuToggle.addEventListener('click', function() {
+                if (state.currentUser) {
+                    toggleSidebar();
+                }
+            });
+            elements.closeSidebar.addEventListener('click', toggleSidebar);
+            elements.overlay.addEventListener('click', toggleSidebar);
+            
+            // Login/Signup modals
+            elements.userAvatar.addEventListener('click', handleUserAvatarClick);
+            elements.closeLoginModal.addEventListener('click', hideLoginModal);
+            elements.closeSignupModal.addEventListener('click', hideSignupModal);
+            elements.showSignup.addEventListener('click', showSignupModal);
+            elements.showLogin.addEventListener('click', showLoginModal);
+            
+            // Login forms
+            elements.userLoginForm.addEventListener('submit', handleUserLogin);
+            elements.adminLoginForm.addEventListener('submit', handleAdminLogin);
+            elements.signupForm.addEventListener('submit', handleSignup);
+            
+            // Forgot password
+            elements.forgotPasswordUser.addEventListener('click', showForgotPasswordModal);
+            elements.forgotPasswordAdmin.addEventListener('click', showForgotPasswordModal);
+            elements.closeForgotPasswordModal.addEventListener('click', hideForgotPasswordModal);
+            elements.forgotPasswordForm.addEventListener('submit', handleForgotPassword);
+            elements.resetPasswordForm.addEventListener('submit', handleResetPassword);
+            
+            // Listing filters
+            elements.searchInput.addEventListener('input', handleSearch);
+            elements.townHallFilter.addEventListener('change', handleFilterChange);
+            elements.maxPriceFilter.addEventListener('input', handleFilterChange);
+            elements.sortBy.addEventListener('change', handleFilterChange);
+            elements.clearFilters.addEventListener('click', clearFilters);
+            
+            // Listing detail modal
+            elements.closeListingModal.addEventListener('click', hideListingDetailModal);
+            elements.closeListingDetail.addEventListener('click', hideListingDetailModal);
+            elements.contactSeller.addEventListener('click', contactSeller);
+            
+            // AI Assistant
+            elements.sendAiMessage.addEventListener('click', sendAiMessage);
+            elements.aiInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendAiMessage();
+            });
+            elements.suggestions.forEach(suggestion => {
+                suggestion.addEventListener('click', () => {
+                    elements.aiInput.value = suggestion.getAttribute('data-question');
+                    sendAiMessage();
+                });
+            });
+            
+            // Image upload
+            elements.imageUpload.addEventListener('click', () => elements.accountImages.click());
+            elements.accountImages.addEventListener('change', handleImageUpload);
+            
+            // Forms
+            elements.uploadForm.addEventListener('submit', handleUpload);
+            elements.changePasswordForm.addEventListener('submit', handlePasswordChange);
+            elements.toggleTwoFactor.addEventListener('click', toggleTwoFactor);
+            elements.settingsForm.addEventListener('submit', handleSettingsSave);
+            elements.deleteAccount.addEventListener('click', handleDeleteAccount);
+            
+            // Password toggles
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    const icon = this.querySelector('i');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.className = 'fas fa-eye-slash';
+                    } else {
+                        input.type = 'password';
+                        icon.className = 'fas fa-eye';
+                    }
+                });
+            });
+            
+            // Tab switching in login modal
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active tab content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Carousel controls
+            elements.prevSlide.addEventListener('click', prevSlide);
+            elements.nextSlide.addEventListener('click', nextSlide);
+        }
+        
+        // Initialize sample data
+        function initializeData() {
+            // Check if we have data in localStorage
+            const storedListings = localStorage.getItem('clashmarket_listings');
+            const storedUsers = localStorage.getItem('clashmarket_users');
+            const storedCurrentUser = localStorage.getItem('clashmarket_currentUser');
+            const storedAuditLogs = localStorage.getItem('clashmarket_auditLogs');
+            
+            if (storedListings) {
+                state.listings = JSON.parse(storedListings);
+            } else {
+                // Create sample listings with more detailed information
+                state.listings = [
+                    {
+                        id: 1,
+                        title: "Max TH12 with 65/65/40 Heroes",
+                        townHall: "TH12",
+                        price: 249.99,
+                        seller: "ClashVeteran",
+                        sellerSince: "2022-03-15",
+                        sellerRating: 4.9,
+                        sellerSales: 42,
+                        tags: ["maxed", "war-focused", "engineered"],
+                        description: "Fully maxed TH12 with Queen 65, King 65, Warden 40. All troops and spells maxed. Great war base layout with proven defensive success. Account has never been shared and comes with full email access.",
+                        images: [],
+                        status: "approved",
+                        createdAt: new Date('2023-05-15').getTime(),
+                        heroKing: 65,
+                        heroQueen: 65,
+                        heroWarden: 40,
+                        heroRoyal: 0,
+                        troopLevel: 9,
+                        defenseLevel: 12,
+                        warStars: 1240,
+                        trophies: 5200,
+                        accountHistory: "Personal account played since 2015. Never purchased or shared. All progress organic.",
+                        transferMethod: "supercell"
+                    },
+                    {
+                        id: 2,
+                        title: "Rushed TH14 for Donations",
+                        townHall: "TH14",
+                        price: 179.99,
+                        seller: "DonationKing",
+                        sellerSince: "2021-11-08",
+                        sellerRating: 4.7,
+                        sellerSales: 28,
+                        tags: ["rushed", "donations", "high-level"],
+                        description: "TH14 with low defenses but high-level troops for donations. Great for clan support. Has maxed Electro Dragons, Balloons, and Siege Machines for effective donations.",
+                        images: [],
+                        status: "approved",
+                        createdAt: new Date('2023-06-22').getTime(),
+                        heroKing: 45,
+                        heroQueen: 50,
+                        heroWarden: 30,
+                        heroRoyal: 15,
+                        troopLevel: 8,
+                        defenseLevel: 10,
+                        warStars: 680,
+                        trophies: 3200,
+                        accountHistory: "Originally a donation alt account. Well-maintained with focused upgrades.",
+                        transferMethod: "google"
+                    },
+                    {
+                        id: 3,
+                        title: "Engineered TH11 War Base",
+                        townHall: "TH11",
+                        price: 199.99,
+                        seller: "WarSpecialist",
+                        sellerSince: "2023-01-20",
+                        sellerRating: 5.0,
+                        sellerSales: 15,
+                        tags: ["engineered", "war", "strategic"],
+                        description: "Strategic engineered base with optimized defense placement. Low war weight but strong offensive capabilities. Perfect for competitive war clans looking to optimize matchups.",
+                        images: [],
+                        status: "pending",
+                        createdAt: new Date('2023-07-10').getTime(),
+                        heroKing: 40,
+                        heroQueen: 45,
+                        heroWarden: 20,
+                        heroRoyal: 0,
+                        troopLevel: 8,
+                        defenseLevel: 7,
+                        warStars: 890,
+                        trophies: 4100,
+                        accountHistory: "Built specifically for war. Consistently performs well in CWL.",
+                        transferMethod: "supercell"
+                    },
+                    {
+                        id: 4,
+                        title: "Max TH10 with Skins",
+                        townHall: "TH10",
+                        price: 129.99,
+                        seller: "SkinCollector",
+                        sellerSince: "2020-09-12",
+                        sellerRating: 4.8,
+                        sellerSales: 63,
+                        tags: ["maxed", "skins", "collector"],
+                        description: "Completely maxed TH10 with multiple hero skins. All buildings and troops at max level. Includes rare seasonal skins and scenery. Perfect for collectors or players wanting a finished TH10.",
+                        images: [],
+                        status: "approved",
+                        createdAt: new Date('2023-08-05').getTime(),
+                        heroKing: 40,
+                        heroQueen: 40,
+                        heroWarden: 0,
+                        heroRoyal: 0,
+                        troopLevel: 7,
+                        defenseLevel: 10,
+                        warStars: 1560,
+                        trophies: 3800,
+                        accountHistory: "Main account with extensive skin collection. Well-maintained.",
+                        transferMethod: "gamecenter"
+                    },
+                    {
+                        id: 5,
+                        title: "Fresh TH13 Just Upgraded",
+                        townHall: "TH13",
+                        price: 219.99,
+                        seller: "BaseBuilder",
+                        sellerSince: "2022-07-30",
+                        sellerRating: 4.6,
+                        sellerSales: 22,
+                        tags: ["new-th", "potential", "upgraded"],
+                        description: "Recently upgraded to TH13 with strong TH12 foundation. Lots of potential for customization. Key defenses already upgraded with lab working on new TH13 troops.",
+                        images: [],
+                        status: "approved",
+                        createdAt: new Date('2023-09-12').getTime(),
+                        heroKing: 50,
+                        heroQueen: 55,
+                        heroWarden: 30,
+                        heroRoyal: 5,
+                        troopLevel: 9,
+                        defenseLevel: 11,
+                        warStars: 1020,
+                        trophies: 4500,
+                        accountHistory: "Systematic progression with focus on balanced upgrades.",
+                        transferMethod: "supercell"
+                    },
+                    {
+                        id: 6,
+                        title: "Legend League TH15",
+                        townHall: "TH15",
+                        price: 499.99,
+                        seller: "TopPlayer",
+                        sellerSince: "2019-05-03",
+                        sellerRating: 5.0,
+                        sellerSales: 87,
+                        tags: ["maxed", "legend", "competitive"],
+                        description: "Fully maxed TH15 that consistently reaches Legend League. All new TH15 buildings and troops maxed. Multiple Legend League seasons with proven performance. Perfect for serious competitive players.",
+                        images: [],
+                        status: "approved",
+                        createdAt: new Date('2023-10-01').getTime(),
+                        heroKing: 80,
+                        heroQueen: 80,
+                        heroWarden: 55,
+                        heroRoyal: 30,
+                        troopLevel: 11,
+                        defenseLevel: 15,
+                        warStars: 2430,
+                        trophies: 5800,
+                        accountHistory: "Competitive account with extensive Legend League experience.",
+                        transferMethod: "supercell"
+                    }
+                ];
+                
+                localStorage.setItem('clashmarket_listings', JSON.stringify(state.listings));
+            }
+            
+            if (storedUsers) {
+                state.users = JSON.parse(storedUsers);
+            } else {
+                // Create sample users
+                state.users = [
+                    {
+                        id: 1,
+                        username: "admin",
+                        email: "admin@clash.local",
+                        password: "AdminPass123!",
+                        role: "admin",
+                        joined: new Date('2023-01-01').getTime(),
+                        suspendedUntil: null
+                    },
+                    {
+                        id: 2,
+                        username: "user",
+                        email: "user@clash.local",
+                        password: "UserPass123!",
+                        role: "user",
+                        joined: new Date('2023-02-15').getTime(),
+                        suspendedUntil: null
+                    }
+                ];
+                localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+            }
+            
+            if (storedCurrentUser) {
+                state.currentUser = JSON.parse(storedCurrentUser);
+            }
+            
+            if (storedAuditLogs) {
+                state.auditLogs = JSON.parse(storedAuditLogs);
+            } else {
+                // Create initial audit logs
+                state.auditLogs = [
+                    { action: 'System initialized', user: 'system', timestamp: new Date().getTime(), details: 'ClashMarket application started' },
+                    { action: 'User Registration', user: 'system', timestamp: new Date('2023-01-01').getTime(), details: 'Admin user created' },
+                    { action: 'User Registration', user: 'system', timestamp: new Date('2023-02-15').getTime(), details: 'User user created' }
+                ];
+                
+                localStorage.setItem('clashmarket_auditLogs', JSON.stringify(state.auditLogs));
+            }
+            
+            // Initialize filtered listings
+            state.filteredListings = [...state.listings];
+        }
+
+        // Render sidebar based on user role
+        function renderSidebar() {
+            let menuHTML = '';
+            
+            if (state.currentUser) {
+                // User is logged in
+                if (state.currentUser.role === 'admin') {
+                    menuHTML = `
+                        <div class="menu-item" data-view="browseListings">
+                            <i class="fas fa-home"></i> Browse Listings
+                        </div>
+                        <div class="menu-dropdown">
+                            <div class="menu-item dropdown-header">
+                                <div>
+                                    <i class="fas fa-chart-line"></i> Dashboard
+                                </div>
+                                <div class="dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                            <div class="dropdown-content">
+                                <div class="dropdown-item" data-view="overview">Overview</div>
+                                <div class="dropdown-item" data-view="aiAssistant">AI Assistant</div>
+                                <div class="dropdown-item" data-view="settings">Settings</div>
+                            </div>
+                        </div>
+                        <div class="menu-dropdown">
+                            <div class="menu-item dropdown-header">
+                                <div>
+                                    <i class="fas fa-cogs"></i> Admin Panel
+                                </div>
+                                <div class="dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                            <div class="dropdown-content">
+                                <div class="dropdown-item" data-view="adminPanel">Overview</div>
+                                <div class="dropdown-item" data-view="userManagement">User Management</div>
+                                <div class="dropdown-item" data-view="listingsManagement">Listing Management</div>
+                                <div class="dropdown-item" data-view="approvalAccounts">Approval Sell Account</div>
+                                <div class="dropdown-item" data-view="archivedAccounts">Archived Accounts</div>
+                                <div class="dropdown-item" data-view="security">Security</div>
+                                <div class="dropdown-item" data-view="auditLogs">Audit Logs</div>
+                                <div class="dropdown-item" data-view="systemSettings">System Settings</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Regular user
+                    menuHTML = `
+                        <div class="menu-item" data-view="browseListings">
+                            <i class="fas fa-home"></i> Browse Listings
+                        </div>
+                        <div class="menu-dropdown">
+                            <div class="menu-item dropdown-header">
+                                <div>
+                                    <i class="fas fa-chart-line"></i> Dashboard
+                                </div>
+                                <div class="dropdown-arrow"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                            <div class="dropdown-content">
+                                <div class="dropdown-item" data-view="overview">Overview</div>
+                                <div class="dropdown-item" data-view="listingsManagement">My Listings</div>
+                                <div class="dropdown-item" data-view="uploadAccount">Upload Sell Account</div>
+                                <div class="dropdown-item" data-view="security">Security</div>
+                                <div class="dropdown-item" data-view="aiAssistant">AI Assistant</div>
+                                <div class="dropdown-item" data-view="settings">Settings</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Add logout button
+                menuHTML += `
+                    <div class="menu-item logout-item" id="logoutButton">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                `;
+            } else {
+                // User is not logged in - no sidebar menu items
+                menuHTML = '';
+            }
+            
+            elements.sidebarMenu.innerHTML = menuHTML;
+            
+            // Add event listeners to menu items
+            document.querySelectorAll('.menu-item[data-view]').forEach(item => {
+                item.addEventListener('click', function() {
+                    const view = this.getAttribute('data-view');
+                    switchView(view);
+                    toggleSidebar();
+                });
+            });
+            
+            // Add event listeners to dropdown items
+            document.querySelectorAll('.dropdown-item[data-view]').forEach(item => {
+                item.addEventListener('click', function() {
+                    const view = this.getAttribute('data-view');
+                    switchView(view);
+                    toggleSidebar();
+                });
+            });
+            
+            // Add event listener to dropdown headers
+            document.querySelectorAll('.dropdown-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const dropdown = this.parentElement;
+                    const content = dropdown.querySelector('.dropdown-content');
+                    const arrow = dropdown.querySelector('.dropdown-arrow');
+                    
+                    // Close all other dropdowns
+                    document.querySelectorAll('.dropdown-content').forEach(d => {
+                        if (d !== content) {
+                            d.classList.remove('active');
+                            d.parentElement.querySelector('.dropdown-arrow').classList.remove('rotated');
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    content.classList.toggle('active');
+                    arrow.classList.toggle('rotated');
+                });
+            });
+            
+            // Add event listener to logout button
+            const logoutButton = document.getElementById('logoutButton');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', handleLogout);
+            }
+        }
+
+        // Render carousel
+        function renderCarousel() {
+            let carouselHTML = '';
+            let indicatorsHTML = '';
+            
+            state.carouselImages.forEach((image, index) => {
+                carouselHTML += `
+                    <div class="carousel-slide" style="background-image: url('${image.src}')">
+                        <div class="carousel-content">
+                            <h1 class="typing-effect" id="carouselTitle${index}">Discover Clash Accounts</h1>
+                            <p class="typing-effect" id="carouselSubtitle${index}">Find the perfect Clash of Clans account for your gameplay style</p>
+                        </div>
+                    </div>
+                `;
+                
+                indicatorsHTML += `
+                    <div class="carousel-indicator ${index === 0 ? 'active' : ''}" data-slide="${index}"></div>
+                `;
+            });
+            
+            elements.carouselInner.innerHTML = carouselHTML;
+            elements.carouselIndicators.innerHTML = indicatorsHTML;
+            
+            // Add event listeners to indicators
+            document.querySelectorAll('.carousel-indicator').forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    goToSlide(slideIndex);
+                });
+            });
+            
+            // Start auto sliding
+            startCarousel();
+            
+            // Start typing effect on first slide
+            setTimeout(() => {
+                typeText('carouselTitle0', 'Discover Clash Accounts', 50);
+                setTimeout(() => {
+                    typeText('carouselSubtitle0', 'Find the perfect Clash of Clans account for your gameplay style', 30);
+                }, 1500);
+            }, 500);
+        }
+
+        // Type text effect
+        function typeText(elementId, text, speed) {
+            const element = document.getElementById(elementId);
+            element.textContent = '';
+            element.classList.add('typing');
+            
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    element.classList.remove('typing');
+                }
+            }, speed);
+        }
+
+        // Start carousel auto sliding
+        function startCarousel() {
+            if (state.carouselInterval) {
+                clearInterval(state.carouselInterval);
+            }
+            
+            state.carouselInterval = setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+
+        // Go to next slide
+        function nextSlide() {
+            state.currentSlide = (state.currentSlide + 1) % state.carouselImages.length;
+            goToSlide(state.currentSlide);
+        }
+
+        // Go to previous slide
+        function prevSlide() {
+            state.currentSlide = (state.currentSlide - 1 + state.carouselImages.length) % state.carouselImages.length;
+            goToSlide(state.currentSlide);
+        }
+
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            state.currentSlide = slideIndex;
+            elements.carouselInner.style.transform = `translateX(-${state.currentSlide * 20}%)`;
+            
+            // Update indicators
+            document.querySelectorAll('.carousel-indicator').forEach((indicator, index) => {
+                if (index === state.currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+            
+            // Reset and start typing effect for current slide
+            const titleElement = document.getElementById(`carouselTitle${slideIndex}`);
+            const subtitleElement = document.getElementById(`carouselSubtitle${slideIndex}`);
+            
+            if (titleElement && subtitleElement) {
+                titleElement.textContent = '';
+                subtitleElement.textContent = '';
+                
+                setTimeout(() => {
+                    typeText(`carouselTitle${slideIndex}`, 'Discover Clash Accounts', 50);
+                    setTimeout(() => {
+                        typeText(`carouselSubtitle${slideIndex}`, 'Find the perfect Clash of Clans account for your gameplay style', 30);
+                    }, 1500);
+                }, 500);
+            }
+        }
+
+        // Switch between views
+        function switchView(viewName) {
+            // Hide all views
+            elements.views.forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Show the selected view
+            const targetView = document.getElementById(viewName);
+            if (targetView) {
+                targetView.classList.add('active');
+                state.currentView = viewName;
+                
+                // Render view-specific content
+                if (viewName === 'overview') {
+                    renderOverview();
+                } else if (viewName === 'listingsManagement') {
+                    renderListingsManagement();
+                } else if (viewName === 'adminPanel') {
+                    renderAdminPanel();
+                } else if (viewName === 'userManagement') {
+                    renderUserManagement();
+                } else if (viewName === 'approvalAccounts') {
+                    renderApprovalAccounts();
+                } else if (viewName === 'archivedAccounts') {
+                    renderArchivedAccounts();
+                } else if (viewName === 'auditLogs') {
+                    renderAuditLogs();
+                } else if (viewName === 'systemSettings') {
+                    renderSystemSettings();
+                } else if (viewName === 'browseListings') {
+                    // Re-render carousel when going back to browse listings
+                    renderCarousel();
+                }
+            }
+        }
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            // Only toggle sidebar if user is logged in
+            if (state.currentUser) {
+                elements.sidebar.classList.toggle('active');
+                elements.overlay.classList.toggle('active');
+                
+                // Prevent body scrolling when sidebar is open
+                if (elements.sidebar.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+
+        // Handle user avatar click
+        function handleUserAvatarClick() {
+            if (state.currentUser) {
+                // User is logged in - toggle sidebar
+                toggleSidebar();
+            } else {
+                // User is not logged in - show login modal
+                showLoginModal();
+            }
+        }
+
+        // Update UI based on authentication state
+        function updateUI() {
+            if (state.currentUser) {
+                // User is logged in
+                elements.userAvatar.textContent = state.currentUser.username.charAt(0).toUpperCase();
+                elements.userAvatar.style.backgroundColor = state.currentUser.role === 'admin' ? 'green' : 'green';
+                
+                // Show sidebar
+                elements.sidebar.style.display = 'flex';
+            } else {
+                // User is not logged in
+                elements.userAvatar.innerHTML = '<i class="fas fa-user"></i>';
+                elements.userAvatar.style.backgroundColor = '#adb5bd';
+                
+                // Hide sidebar
+                elements.sidebar.style.display = 'none';
+                
+                // If trying to access protected views, redirect to browse listings
+                if (state.currentView !== 'browseListings') {
+                    switchView('browseListings');
+                }
+            }
+            
+            // Re-render sidebar
+            renderSidebar();
+        }
+
+        // Show login modal
+        function showLoginModal() {
+            elements.loginModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Hide login modal
+        function hideLoginModal() {
+            elements.loginModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show signup modal
+        function showSignupModal() {
+            hideLoginModal();
+            elements.signupModal.classList.add('active');
+        }
+
+        // Hide signup modal
+        function hideSignupModal() {
+            elements.signupModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show forgot password modal
+        function showForgotPasswordModal() {
+            hideLoginModal();
+            elements.forgotPasswordModal.classList.add('active');
+            // Reset to step 1
+            elements.forgotPasswordStep1.classList.remove('hidden');
+            elements.forgotPasswordStep2.classList.add('hidden');
+        }
+
+        // Hide forgot password modal
+        function hideForgotPasswordModal() {
+            elements.forgotPasswordModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Handle user login
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            
+            // Find user with matching credentials
+            const user = state.users.find(u => u.email === email && u.password === password && u.role === 'user');
+            
+            if (user) {
+                // Check if user is suspended
+                if (user.suspendedUntil && user.suspendedUntil > Date.now()) {
+                    const remainingTime = Math.ceil((user.suspendedUntil - Date.now()) / (1000 * 60 * 60));
+                    showNotification(`Your account is suspended for ${remainingTime} more hours.`, 'error');
+                    return;
+                }
+                
+                // Successful login
+                state.currentUser = {
+                    id: user.id,
+                    username: user.username,
+                    email: user.email,
+                    role: user.role,
+                    password: user.password // Store password for change password functionality
+                };
+                
+                // Store in localStorage
+                localStorage.setItem('clashmarket_currentUser', JSON.stringify(state.currentUser));
+                
+                // Add audit log
+                addAuditLog('User Login', state.currentUser.username, 'User logged in successfully');
+                
+                // Update UI
+                updateUI();
+                
+                // Hide modal and show dashboard
+                hideLoginModal();
+                switchView('overview');
+                
+                // Show success message
+                showNotification('Login successful! Welcome back, ' + user.username + '!', 'success');
+            } else {
+                // Failed login
+                showNotification('Invalid email or password. Please try again.', 'error');
+            }
+        }
+
+        // Handle admin login
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Find admin with matching credentials
+            const admin = state.users.find(u => u.email === email && u.password === password && u.role === 'admin');
+            
+            if (admin) {
+                // Successful login
+                state.currentUser = {
+                    id: admin.id,
+                    username: admin.username,
+                    email: admin.email,
+                    role: admin.role,
+                    password: admin.password // Store password for change password functionality
+                };
+                
+                // Store in localStorage
+                localStorage.setItem('clashmarket_currentUser', JSON.stringify(state.currentUser));
+                
+                // Add audit log
+                addAuditLog('Admin Login', state.currentUser.username, 'Admin logged in successfully');
+                
+                // Update UI
+                updateUI();
+                
+                // Hide modal and show admin dashboard
+                hideLoginModal();
+                switchView('adminPanel');
+                
+                // Show success message
+                showNotification('Admin login successful! Welcome back, ' + admin.username + '!', 'success');
+            } else {
+                // Failed login
+                showNotification('Invalid admin credentials. Please try again.', 'error');
+            }
+        }
+
+        // Handle user signup
+        function handleSignup(e) {
+            e.preventDefault();
+            const username = document.getElementById('signupUsername').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmSignupPassword').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match. Please try again.', 'error');
+                return;
+            }
+            
+             // Validate password strength
+            if (password.length < 8) {
+                showNotification('Password must be at least 8 characters long.', 'error');
+                return;
+            }
+            
+            // Check if user already exists
+            const existingUser = state.users.find(u => u.email === email);
+            if (existingUser) {
+                showNotification('An account with this email already exists. Please log in instead.', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: state.users.length + 1,
+                username: username,
+                email: email,
+                password: password,
+                role: 'user',
+                joined: new Date().getTime(),
+                suspendedUntil: null
+            };
+            
+            // Add to users array
+            state.users.push(newUser);
+            localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+            
+            // Add audit log
+            addAuditLog('User Registration', 'system', `New user registered: ${username}`);
+            
+            // Hide modal and show login
+            hideSignupModal();
+            showLoginModal();
+            
+            // Show success message
+            showNotification('Account created successfully! Please log in to continue.', 'success');
+        }
+
+        // Handle forgot password
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotPasswordEmail').value;
+            
+            // Check if user exists
+            const user = state.users.find(u => u.email === email);
+            if (!user) {
+                showNotification('No account found with that email address.', 'error');
+                return;
+            }
+            
+            // Generate reset code (mock - in production this would be sent via email)
+            const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+            state.resetCodes[email] = {
+                code: resetCode,
+                expires: Date.now() + 15 * 60 * 1000 // 15 minutes
+            };
+            
+            // Show step 2
+            elements.forgotPasswordStep1.classList.add('hidden');
+            elements.forgotPasswordStep2.classList.remove('hidden');
+            
+            // Auto-fill the reset code for testing
+            document.getElementById('resetCode').value = resetCode;
+            
+            // In a real app, you would send this code via email
+            showNotification(`Password reset code for ${email}: ${resetCode} (This would be sent via email in production)`, 'info');
+        }
+
+        // Handle reset password
+        function handleResetPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotPasswordEmail').value;
+            const resetCode = document.getElementById('resetCode').value;
+            const newPassword = document.getElementById('newPasswordReset').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            // Validate passwords match
+            if (newPassword !== confirmPassword) {
+                showNotification('Passwords do not match. Please try again.', 'error');
+                return;
+            }
+            
+            // Validate password strength
+            if (newPassword.length < 8) {
+                showNotification('Password must be at least 8 characters long.', 'error');
+                return;
+            }
+            
+            // Check if reset code is valid
+            const resetData = state.resetCodes[email];
+            if (!resetData || resetData.code !== resetCode) {
+                showNotification('Invalid reset code. Please try again.', 'error');
+                return;
+            }
+            
+            // Check if code has expired
+            if (Date.now() > resetData.expires) {
+                showNotification('Reset code has expired. Please request a new one.', 'error');
+                delete state.resetCodes[email];
+                return;
+            }
+            
+            // Update user password
+            const userIndex = state.users.findIndex(u => u.email === email);
+            if (userIndex !== -1) {
+                state.users[userIndex].password = newPassword;
+                localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+                
+                // If current user is changing their own password, update state
+                if (state.currentUser && state.currentUser.email === email) {
+                    state.currentUser.password = newPassword;
+                    localStorage.setItem('clashmarket_currentUser', JSON.stringify(state.currentUser));
+                }
+                
+                // Add audit log
+                addAuditLog('Password Reset', state.users[userIndex].username, 'Password reset via forgot password');
+                
+                // Clean up reset code
+                delete state.resetCodes[email];
+                
+                // Hide modal and show login
+                hideForgotPasswordModal();
+                showLoginModal();
+                
+                // Show success message
+                showNotification('Password reset successfully! Please log in with your new password.', 'success');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            // Add audit log
+            if (state.currentUser) {
+                addAuditLog('User Logout', state.currentUser.username, 'User logged out');
+            }
+            
+            state.currentUser = null;
+            localStorage.removeItem('clashmarket_currentUser');
+            updateUI();
+            switchView('browseListings');
+            showNotification('You have been logged out successfully.', 'info');
+        }
+
+        // Render listings with pagination
+        function renderListings() {
+            // Apply filters
+            applyFilters();
+            
+            // Calculate pagination
+            const startIndex = (state.currentPage - 1) * state.itemsPerPage;
+            const endIndex = startIndex + state.itemsPerPage;
+            const paginatedListings = state.filteredListings.slice(startIndex, endIndex);
+            
+            // Clear listings grid
+            elements.listingsGrid.innerHTML = '';
+            
+            // Render listings
+            paginatedListings.forEach(listing => {
+                // Only show approved listings (not archived)
+                if (listing.status === 'approved') {
+                    const listingCard = document.createElement('div');
+                    listingCard.className = 'listing-card';
+                    
+                    // Use uploaded images if available, otherwise use default icon
+                    const imageContent = listing.images && listing.images.length > 0 ? 
+                        `<img src="${listing.images[0]}" alt="${listing.title}">` : 
+                        '<i class="fas fa-chess-rook"></i>';
+                    
+                    listingCard.innerHTML = `
+                        <div class="listing-image">
+                            ${imageContent}
+                            <div class="listing-badge">${listing.townHall}</div>
+                        </div>
+                        <div class="listing-details">
+                            <h3 class="listing-title">${listing.title}</h3>
+                            <div class="listing-meta">
+                                <span>${listing.townHall}</span>
+                                <span class="listing-price">$${listing.price}</span>
+                            </div>
+                            <div class="listing-tags">
+                                ${listing.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                            <div class="listing-seller">
+                                <div class="seller-avatar">${listing.seller.charAt(0)}</div>
+                                <span>${listing.seller}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Add click event to show listing details
+                    listingCard.addEventListener('click', () => showListingDetail(listing));
+                    
+                    elements.listingsGrid.appendChild(listingCard);
+                }
+            });
+            
+             // Render pagination
+            renderPagination();
+        }
+
+        // Apply filters to listings
+        function applyFilters() {
+            let filtered = [...state.listings];
+            
+            // Only show approved listings (not archived or pending)
+            filtered = filtered.filter(listing => listing.status === 'approved');
+            
+            // Apply search filter
+            if (state.searchTerm) {
+                const term = state.searchTerm.toLowerCase();
+                filtered = filtered.filter(listing => 
+                    listing.title.toLowerCase().includes(term) ||
+                    listing.description.toLowerCase().includes(term) ||
+                    listing.tags.some(tag => tag.toLowerCase().includes(term)) ||
+                    listing.seller.toLowerCase().includes(term)
+                );
+            }
+            
+            // Apply town hall filter
+            if (state.filters.townHall) {
+                filtered = filtered.filter(listing => listing.townHall === state.filters.townHall);
+            }
+            
+            // Apply max price filter
+            if (state.filters.maxPrice) {
+                filtered = filtered.filter(listing => listing.price <= parseFloat(state.filters.maxPrice));
+            }
+            
+            // Apply sorting
+            switch (state.filters.sortBy) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'town-hall':
+                    // Extract TH number and sort by it
+                    filtered.sort((a, b) => {
+                        const aTh = parseInt(a.townHall.replace('TH', ''));
+                        const bTh = parseInt(b.townHall.replace('TH', ''));
+                        return bTh - aTh;
+                    });
+                    break;
+                case 'newest':
+                default:
+                    filtered.sort((a, b) => b.createdAt - a.createdAt);
+                    break;
+            }
+            
+            state.filteredListings = filtered;
+        }
+
+        // Render pagination controls
+        function renderPagination() {
+            const totalPages = Math.ceil(state.filteredListings.length / state.itemsPerPage);
+            
+            if (totalPages <= 1) {
+                elements.pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            if (state.currentPage > 1) {
+                paginationHTML += `<div class="page-item" data-page="${state.currentPage - 1}"><i class="fas fa-chevron-left"></i></div>`;
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === state.currentPage) {
+                    paginationHTML += `<div class="page-item active">${i}</div>`;
+                } else {
+                    paginationHTML += `<div class="page-item" data-page="${i}">${i}</div>`;
+                }
+            }
+            
+            // Next button
+            if (state.currentPage < totalPages) {
+                paginationHTML += `<div class="page-item" data-page="${state.currentPage + 1}"><i class="fas fa-chevron-right"></i></div>`;
+            }
+            
+            elements.pagination.innerHTML = paginationHTML;
+            
+            // Add event listeners to page items
+            document.querySelectorAll('.page-item[data-page]').forEach(item => {
+                item.addEventListener('click', function() {
+                    state.currentPage = parseInt(this.getAttribute('data-page'));
+                    renderListings();
+                });
+            });
+        }
+
+        // Handle search input
+        function handleSearch() {
+            state.searchTerm = elements.searchInput.value;
+            state.currentPage = 1;
+            renderListings();
+        }
+
+        // Handle filter changes
+        function handleFilterChange() {
+            state.filters.townHall = elements.townHallFilter.value;
+            state.filters.maxPrice = elements.maxPriceFilter.value;
+            state.filters.sortBy = elements.sortBy.value;
+            state.currentPage = 1;
+            renderListings();
+        }
+
+        // Clear all filters
+        function clearFilters() {
+            elements.searchInput.value = '';
+            elements.townHallFilter.value = '';
+            elements.maxPriceFilter.value = '';
+            elements.sortBy.value = 'newest';
+            
+            state.searchTerm = '';
+            state.filters.townHall = '';
+            state.filters.maxPrice = '';
+            state.filters.sortBy = 'newest';
+            state.currentPage = 1;
+            
+            renderListings();
+        }
+        
+          // Show listing detail modal with enhanced information
+        function showListingDetail(listing) {
+            elements.listingDetailTitle.textContent = listing.title;
+            
+            let statusBadge = '';
+            if (listing.status === 'pending') {
+                statusBadge = '<span class="status-badge status-pending"><i class="fas fa-clock"></i> Pending Approval</span>';
+            } else if (listing.status === 'rejected') {
+                statusBadge = '<span class="status-badge status-rejected"><i class="fas fa-times"></i> Rejected</span>';
+            } else if (listing.status === 'archived') {
+                statusBadge = '<span class="status-badge status-archived"><i class="fas fa-archive"></i> Archived</span>';
+            }
+            
+            // Create seller information section
+            const sellerInfo = `
+                <div class="seller-info">
+                    <div class="seller-avatar-large">${listing.seller.charAt(0)}</div>
+                    <div class="seller-details">
+                        <h4>${listing.seller}</h4>
+                        <p>Seller since ${new Date(listing.sellerSince).toLocaleDateString()}</p>
+                        <div class="seller-stats">
+                            <div class="stat">
+                                <div class="stat-value">${listing.sellerRating}</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${listing.sellerSales}</div>
+                                <div class="stat-label">Sales</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Create account details section
+            const accountDetails = `
+                <div class="account-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Town Hall</div>
+                        <div class="detail-value">${listing.townHall}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Barbarian King</div>
+                        <div class="detail-value">${listing.heroKing || 'N/A'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Archer Queen</div>
+                        <div class="detail-value">${listing.heroQueen || 'N/A'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Grand Warden</div>
+                        <div class="detail-value">${listing.heroWarden || 'N/A'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Royal Champion</div>
+                        <div class="detail-value">${listing.heroRoyal || 'N/A'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">War Stars</div>
+                        <div class="detail-value">${listing.warStars || 'N/A'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Trophies</div>
+                        <div class="detail-value">${listing.trophies || 'N/A'}</div>
+                    </div>
+                </div>
+            `;
+            
+            // Create images section
+            const imagesHTML = listing.images && listing.images.length > 0 ? 
+                listing.images.map(img => `<img src="${img}" alt="${listing.title}" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">`).join('') : 
+                '<div class="listing-image" style="height: 200px; margin-bottom: 1rem;"><i class="fas fa-chess-rook" style="font-size: 4rem;"></i></div>';
+            
+            elements.listingDetailContent.innerHTML = `
+                <div class="d-flex justify-between align-center mb-1">
+                    <h3>${listing.title}</h3>
+                    ${statusBadge}
+                </div>
+                
+                <div class="listing-images mb-2">
+                    ${imagesHTML}
+                </div>
+                
+                <div class="d-flex justify-between mb-2">
+                    <div>
+                        <h4>Price</h4>
+                        <div class="listing-price" style="font-size: 2rem;">$${listing.price}</div>
+                    </div>
+                    <div class="text-right">
+                        <h4>Town Hall</h4>
+                        <div style="font-size: 1.5rem; font-weight: 700;">${listing.townHall}</div>
+                    </div>
+                </div>
+                
+                <div class="listing-tags mb-2">
+                    ${listing.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+                
+                <div class="mb-2">
+                    <h4>Description</h4>
+                    <p>${listing.description}</p>
+                </div>
+                
+                ${accountDetails}
+                
+                <div class="mb-2">
+                    <h4>Account History</h4>
+                    <p>${listing.accountHistory || 'No additional history provided.'}</p>
+                </div>
+                
+                <div class="mb-2">
+                    <h4>Transfer Method</h4>
+                    <p>${getTransferMethodText(listing.transferMethod)}</p>
+                </div>
+                
+                ${sellerInfo}
+            `;
+            
+            // Show admin actions if user is admin
+            if (state.currentUser && state.currentUser.role === 'admin') {
+                const adminActions = document.createElement('div');
+                adminActions.className = 'admin-actions mt-2 d-flex gap-1';
+                
+                if (listing.status === 'pending') {
+                    // Show approve/reject for pending listings
+                    adminActions.innerHTML = `
+                        <button class="btn btn-success btn-small" data-action="approve" data-listing="${listing.id}">
+                            <i class="fas fa-check"></i> Approve
+                        </button>
+                        <button class="btn btn-danger btn-small" data-action="reject" data-listing="${listing.id}">
+                            <i class="fas fa-times"></i> Reject
+                        </button>
+                    `;
+                } else if (listing.status === 'approved' || listing.status === 'rejected') {
+                    // Show archive for approved or rejected listings
+                    adminActions.innerHTML = `
+                        <button class="btn btn-secondary btn-small" data-action="archive" data-listing="${listing.id}">
+                            <i class="fas fa-archive"></i> Archive
+                        </button>
+                        <button class="btn btn-danger btn-small" data-action="delete" data-listing="${listing.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    `;
+                } else if (listing.status === 'archived') {
+                    // Show unarchive for archived listings
+                    adminActions.innerHTML = `
+                        <button class="btn btn-success btn-small" data-action="unarchive" data-listing="${listing.id}">
+                            <i class="fas fa-box-open"></i> Unarchive
+                        </button>
+                        <button class="btn btn-danger btn-small" data-action="delete" data-listing="${listing.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    `;
+                }
+                
+                elements.listingDetailContent.appendChild(adminActions);
+                
+                // Add event listeners to admin action buttons
+                adminActions.querySelectorAll('button').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const action = this.getAttribute('data-action');
+                        const listingId = parseInt(this.getAttribute('data-listing'));
+                        handleAdminAction(action, listingId);
+                    });
+                });
+            }
+            
+            elements.listingDetailModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Get transfer method text
+        function getTransferMethodText(method) {
+            switch(method) {
+                case 'supercell': return 'Supercell ID';
+                case 'google': return 'Google Play Account';
+                case 'gamecenter': return 'Game Center Account';
+                default: return 'Other Method';
+            }
+        }
+
+        // Hide listing detail modal
+        function hideListingDetailModal() {
+            elements.listingDetailModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Contact seller (mock function)
+        function contactSeller() {
+            showNotification('This would open a chat with the seller in a real application.', 'info');
+            hideListingDetailModal();
+        }
+
+        // Handle admin actions (approve/reject/archive/delete)
+        function handleAdminAction(action, listingId) {
+            const listingIndex = state.listings.findIndex(l => l.id === listingId);
+            
+            if (listingIndex !== -1) {
+                if (action === 'approve') {
+                    state.listings[listingIndex].status = 'approved';
+                    // Add audit log
+                    addAuditLog('Listing Approved', state.currentUser.username, `Approved listing: ${state.listings[listingIndex].title}`);
+                    showNotification('Listing approved successfully!', 'success');
+                } else if (action === 'reject') {
+                    state.listings[listingIndex].status = 'rejected';
+                    // Add audit log
+                    addAuditLog('Listing Rejected', state.currentUser.username, `Rejected listing: ${state.listings[listingIndex].title}`);
+                    showNotification('Listing rejected successfully!', 'success');
+                } else if (action === 'archive') {
+                    state.listings[listingIndex].status = 'archived';
+                    // Add audit log
+                    addAuditLog('Listing Archived', state.currentUser.username, `Archived listing: ${state.listings[listingIndex].title}`);
+                    showNotification('Listing archived successfully!', 'success');
+                } else if (action === 'unarchive') {
+                    state.listings[listingIndex].status = 'approved';
+                    // Add audit log
+                    addAuditLog('Listing Unarchived', state.currentUser.username, `Unarchived listing: ${state.listings[listingIndex].title}`);
+                    showNotification('Listing unarchived successfully!', 'success');
+                } else if (action === 'delete') {
+                    if (confirm('Are you sure you want to delete this listing? This action cannot be undone.')) {
+                        // Add audit log
+                        addAuditLog('Listing Deleted', state.currentUser.username, `Deleted listing: ${state.listings[listingIndex].title}`);
+                        state.listings.splice(listingIndex, 1);
+                        showNotification('Listing deleted successfully!', 'success');
+                    } else {
+                        return; // User cancelled deletion
+                    }
+                }
+                
+                // Update localStorage
+                localStorage.setItem('clashmarket_listings', JSON.stringify(state.listings));
+                
+                // Refresh views
+                renderListings();
+                if (state.currentView === 'listingsManagement') {
+                    renderListingsManagement();
+                }
+                if (state.currentView === 'approvalAccounts') {
+                    renderApprovalAccounts();
+                }
+                if (state.currentView === 'archivedAccounts') {
+                    renderArchivedAccounts();
+                }
+                if (state.currentView === 'auditLogs') {
+                    renderAuditLogs();
+                }
+                
+                // Close modal
+                hideListingDetailModal();
+            }
+        }
+
+        // Handle image upload
+        function handleImageUpload(e) {
+            const files = e.target.files;
+            if (!files || files.length === 0) return;
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (!file.type.match('image.*')) continue;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    state.uploadedImages.push(e.target.result);
+                    renderImagePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Render image preview
+        function renderImagePreview() {
+            elements.imagePreview.innerHTML = '';
+            
+            state.uploadedImages.forEach((image, index) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${image}" alt="Preview ${index + 1}">
+                    <div class="remove-image" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </div>
+                `;
+                elements.imagePreview.appendChild(previewItem);
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-image').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    state.uploadedImages.splice(index, 1);
+                    renderImagePreview();
+                });
+            });
+        }
+
+        // Send AI message
+        function sendAiMessage() {
+            const question = elements.aiInput.value.trim();
+            
+            if (!question) return;
+            
+            // Add user message to chat
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = question;
+            elements.aiMessages.appendChild(userMessage);
+            
+            // Clear input
+            elements.aiInput.value = '';
+            
+        // Generate AI response
+            const response = generateAIResponse(question);
+            
+            // Add AI response to chat after a short delay
+            setTimeout(() => {
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message assistant';
+                aiMessage.textContent = response;
+                elements.aiMessages.appendChild(aiMessage);
+                
+                // Scroll to bottom
+                elements.aiMessages.scrollTop = elements.aiMessages.scrollHeight;
+            }, 1000);
+            
+            // Scroll to bottom
+            elements.aiMessages.scrollTop = elements.aiMessages.scrollHeight;
+        }
+
+        // Generate AI response based on question
+        function generateAIResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            // Check for keywords and return appropriate response
+            for (const [keyword, response] of Object.entries(state.aiResponses)) {
+                if (lowerQuestion.includes(keyword.toLowerCase())) {
+                    return response;
+                }
+            }
+            
+            // Default response if no keywords matched
+            return "I'm not sure about that specific question, but I can help with topics like buying/selling accounts safely, account valuation, TH levels, or using ClashMarket features. Try asking about one of those topics!";
+        }
+
+        // Handle account upload
+        function handleUpload(e) {
+            e.preventDefault();
+            
+            if (!state.currentUser) {
+                showNotification('You must be logged in to upload an account.', 'error');
+                return;
+            }
+            
+            const title = document.getElementById('accountTitle').value;
+            const townHall = document.getElementById('townHall').value;
+            const price = parseFloat(document.getElementById('accountPrice').value);
+            const description = document.getElementById('accountDescription').value;
+            const tags = document.getElementById('accountTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+            const heroKing = document.getElementById('heroKing').value;
+            const heroQueen = document.getElementById('heroQueen').value;
+            const heroWarden = document.getElementById('heroWarden').value;
+            const heroRoyal = document.getElementById('heroRoyal').value;
+            const troopLevel = document.getElementById('troopLevel').value;
+            const defenseLevel = document.getElementById('defenseLevel').value;
+            const warStars = document.getElementById('warStars').value;
+            const trophies = document.getElementById('trophies').value;
+            const accountHistory = document.getElementById('accountHistory').value;
+            const transferMethod = document.getElementById('transferMethod').value;
+            
+            // Create new listing
+            const newListing = {
+                id: state.listings.length + 1,
+                title: title,
+                townHall: townHall,
+                price: price,
+                seller: state.currentUser.username,
+                sellerSince: new Date().toISOString().split('T')[0],
+                sellerRating: 5.0,
+                sellerSales: 0,
+                tags: tags,
+                description: description,
+                images: [...state.uploadedImages],
+                status: state.currentUser.role === 'admin' ? 'approved' : 'pending',
+                createdAt: new Date().getTime(),
+                heroKing: heroKing ? parseInt(heroKing) : null,
+                heroQueen: heroQueen ? parseInt(heroQueen) : null,
+                heroWarden: heroWarden ? parseInt(heroWarden) : null,
+                heroRoyal: heroRoyal ? parseInt(heroRoyal) : null,
+                troopLevel: troopLevel ? parseInt(troopLevel) : null,
+                defenseLevel: defenseLevel ? parseInt(defenseLevel) : null,
+                warStars: warStars ? parseInt(warStars) : null,
+                trophies: trophies ? parseInt(trophies) : null,
+                accountHistory: accountHistory,
+                transferMethod: transferMethod
+            };
+            
+            // Add to listings
+            state.listings.push(newListing);
+            localStorage.setItem('clashmarket_listings', JSON.stringify(state.listings));
+            
+            // Add audit log
+            addAuditLog('Listing Created', state.currentUser.username, `Created new listing: ${title}`);
+            
+            // Reset form
+            elements.uploadForm.reset();
+            state.uploadedImages = [];
+            elements.imagePreview.innerHTML = '';
+            
+            // Show success message
+            if (state.currentUser.role === 'admin') {
+                showNotification('Account uploaded successfully and approved!', 'success');
+            } else {
+                showNotification('Account uploaded successfully! It is now pending admin approval.', 'success');
+            }
+            
+            // Redirect to appropriate view
+             if (state.currentUser.role === 'admin') {
+                switchView('listingsManagement');
+            } else {
+                switchView('overview');
+            }
+        }
+
+        // Handle password change
+        function handlePasswordChange(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validate current password
+            if (currentPassword !== state.currentUser.password) {
+                showNotification('Current password is incorrect.', 'error');
+                return;
+            }
+            
+            // Validate new password
+            if (newPassword.length < 8) {
+                showNotification('New password must be at least 8 characters long.', 'error');
+                return;
+            }
+            
+            // Validate password confirmation
+            if (newPassword !== confirmPassword) {
+                showNotification('New passwords do not match.', 'error');
+                return;
+            }
+            
+            // Update password
+            const userIndex = state.users.findIndex(u => u.id === state.currentUser.id);
+            if (userIndex !== -1) {
+                state.users[userIndex].password = newPassword;
+                state.currentUser.password = newPassword;
+                
+                // Update localStorage
+                localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+                localStorage.setItem('clashmarket_currentUser', JSON.stringify(state.currentUser));
+                
+                // Add audit log
+                addAuditLog('Password Changed', state.currentUser.username, 'User changed their password');
+                
+                showNotification('Password changed successfully!', 'success');
+                elements.changePasswordForm.reset();
+            }
+        }
+
+        // Toggle two-factor authentication
+        function toggleTwoFactor() {
+            state.twoFactorEnabled = !state.twoFactorEnabled;
+            elements.twoFactorStatus.textContent = state.twoFactorEnabled ? 'enabled' : 'disabled';
+            elements.toggleTwoFactor.textContent = state.twoFactorEnabled ? 'Disable 2FA' : 'Enable 2FA';
+            elements.toggleTwoFactor.className = state.twoFactorEnabled ? 'btn btn-outline' : 'btn btn-primary';
+            
+            // Add audit log
+            addAuditLog('2FA Status Changed', state.currentUser.username, `Two-factor authentication ${state.twoFactorEnabled ? 'enabled' : 'disabled'}`);
+            
+            showNotification(`Two-factor authentication ${state.twoFactorEnabled ? 'enabled' : 'disabled'} successfully!`, 'success');
+        }
+
+        // Handle settings save
+        function handleSettingsSave(e) {
+            e.preventDefault();
+            
+            const profileName = document.getElementById('profileName').value;
+            const profileEmail = document.getElementById('profileEmail').value;
+            
+            // Update user data
+            const userIndex = state.users.findIndex(u => u.id === state.currentUser.id);
+            if (userIndex !== -1) {
+                if (profileName) {
+                    state.users[userIndex].username = profileName;
+                    state.currentUser.username = profileName;
+                }
+                
+                if (profileEmail) {
+                    state.users[userIndex].email = profileEmail;
+                    state.currentUser.email = profileEmail;
+                }
+                
+                // Update localStorage
+                localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+                localStorage.setItem('clashmarket_currentUser', JSON.stringify(state.currentUser));
+                
+                // Add audit log
+                addAuditLog('Profile Updated', state.currentUser.username, 'User updated their profile settings');
+                
+                // Update UI
+                updateUI();
+                
+                showNotification('Settings saved successfully!', 'success');
+            }
+        }
+
+        // Handle account deletion
+        function handleDeleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                // Remove user from users array
+                state.users = state.users.filter(u => u.id !== state.currentUser.id);
+                localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+                
+                // Add audit log
+                addAuditLog('Account Deleted', state.currentUser.username, 'User deleted their account');
+                
+                // Logout user
+                handleLogout();
+                
+                showNotification('Your account has been deleted successfully.', 'info');
+            }
+        }
+
+        // Add audit log
+        function addAuditLog(action, user, details) {
+            const log = {
+                action: action,
+                user: user,
+                timestamp: new Date().getTime(),
+                details: details
+            };
+            
+            state.auditLogs.push(log);
+            localStorage.setItem('clashmarket_auditLogs', JSON.stringify(state.auditLogs));
+            
+            // Update audit logs view if it's active
+            if (state.currentView === 'auditLogs') {
+                renderAuditLogs();
+            }
+        }
+
+        // Render overview dashboard
+        function renderOverview() {
+            // Calculate KPIs
+            const userListings = state.listings.filter(l => l.seller === state.currentUser.username);
+            const totalListings = userListings.length;
+            const activeListings = userListings.filter(l => l.status === 'approved').length;
+            const pendingListings = userListings.filter(l => l.status === 'pending').length;
+            const totalRevenue = userListings.reduce((sum, listing) => sum + (listing.status === 'approved' ? listing.price : 0), 0);
+            
+            // Render KPI cards
+            let kpiHTML = '';
+            
+            if (state.currentUser.role === 'admin') {
+                const totalUsers = state.users.filter(u => u.role === 'user').length;
+                const pendingApprovals = state.listings.filter(l => l.status === 'pending').length;
+                const totalRevenueAdmin = state.listings
+                    .filter(l => l.status === 'approved')
+                    .reduce((sum, listing) => sum + listing.price, 0);
+                
+                kpiHTML = `
+                    <div class="kpi-card">
+                        <i class="fas fa-users" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Total Users</h3>
+                        <div class="kpi-value">${totalUsers}</div>
+                        <div class="kpi-label">Registered users</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-clock" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Pending Approvals</h3>
+                        <div class="kpi-value">${pendingApprovals}</div>
+                        <div class="kpi-label">Listings awaiting approval</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Platform Revenue</h3>
+                        <div class="kpi-value">$${totalRevenueAdmin.toFixed(2)}</div>
+                        <div class="kpi-label">Total sales value</div>
+                    </div>
+                `;
+            } else {
+                kpiHTML = `
+                    <div class="kpi-card">
+                        <i class="fas fa-list" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Total Listings</h3>
+                        <div class="kpi-value">${totalListings}</div>
+                        <div class="kpi-label">Your listings</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Active Listings</h3>
+                        <div class="kpi-value">${activeListings}</div>
+                        <div class="kpi-label">Approved and visible</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-clock" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Pending Approval</h3>
+                        <div class="kpi-value">${pendingListings}</div>
+                        <div class="kpi-label">Awaiting admin review</div>
+                    </div>
+                    <div class="kpi-card">
+                        <i class="fas fa-dollar-sign" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Total Revenue</h3>
+                        <div class="kpi-value">$${totalRevenue.toFixed(2)}</div>
+                        <div class="kpi-label">Potential earnings</div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('kpiCards').innerHTML = kpiHTML;
+            
+            // Render recent activity
+            const recentListings = state.currentUser.role === 'admin' 
+                ? state.listings.slice(-5).reverse()
+                : userListings.slice(-5).reverse();
+            
+            let activityHTML = '';
+            
+            if (recentListings.length > 0) {
+                recentListings.forEach(listing => {
+                    let statusBadge = '';
+                    if (listing.status === 'pending') {
+                        statusBadge = '<span class="status-badge status-pending"><i class="fas fa-clock"></i> Pending</span>';
+                    } else if (listing.status === 'approved') {
+                        statusBadge = '<span class="status-badge status-approved"><i class="fas fa-check"></i> Approved</span>';
+                    } else if (listing.status === 'rejected') {
+                        statusBadge = '<span class="status-badge status-rejected"><i class="fas fa-times"></i> Rejected</span>';
+                    } else if (listing.status === 'archived') {
+                        statusBadge = '<span class="status-badge status-archived"><i class="fas fa-archive"></i> Archived</span>';
+                    }
+                    
+                    activityHTML += `
+                        <div class="d-flex justify-between align-center mb-1" style="padding: 0.75rem 0; border-bottom: 1px solid var(--light-gray);">
+                            <div>
+                                <strong>${listing.title}</strong>
+                                <div>${listing.townHall} - $${listing.price}</div>
+                            </div>
+                            <div>
+                                ${statusBadge}
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                activityHTML = '<p>No recent activity to display.</p>';
+            }
+            
+            document.getElementById('recentActivity').innerHTML = activityHTML;
+        }
+
+        // Render listings management view
+function renderListingsManagement() {
+            let listingsToShow = [];
+            
+            if (state.currentUser.role === 'admin') {
+                // Admin sees all listings except archived
+                listingsToShow = state.listings.filter(l => l.status !== 'archived');
+            } else {
+                // User sees only their own listings
+                listingsToShow = state.listings.filter(l => l.seller === state.currentUser.username);
+            }
+            
+            let tableHTML = '';
+            
+            if (listingsToShow.length > 0) {
+                tableHTML = `
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Town Hall</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            ${state.currentUser.role === 'admin' ? '<th>Seller</th>' : ''}
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                `;
+                
+                listingsToShow.forEach(listing => {
+                    let statusBadge = '';
+                    if (listing.status === 'pending') {
+                        statusBadge = '<span class="status-badge status-pending"><i class="fas fa-clock"></i> Pending</span>';
+                    } else if (listing.status === 'approved') {
+                        statusBadge = '<span class="status-badge status-approved"><i class="fas fa-check"></i> Approved</span>';
+                    } else if (listing.status === 'rejected') {
+                        statusBadge = '<span class="status-badge status-rejected"><i class="fas fa-times"></i> Rejected</span>';
+                    } else if (listing.status === 'archived') {
+                        statusBadge = '<span class="status-badge status-archived"><i class="fas fa-archive"></i> Archived</span>';
+                    }
+                    
+                    // Only show View Details button
+                    let actions = `
+                        <button class="btn btn-primary btn-small" data-action="view" data-listing="${listing.id}">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    `;
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${listing.title}</td>
+                            <td>${listing.townHall}</td>
+                            <td>$${listing.price}</td>
+                            <td>${statusBadge}</td>
+                            ${state.currentUser.role === 'admin' ? `<td>${listing.seller}</td>` : ''}
+                            <td>${actions}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody>';
+            } else {
+                tableHTML = '<p>No listings to display.</p>';
+            }
+            
+            document.getElementById('listingsTable').innerHTML = tableHTML;
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('#listingsTable button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const listingId = parseInt(this.getAttribute('data-listing'));
+                    
+                    if (action === 'view') {
+                        const listing = state.listings.find(l => l.id === listingId);
+                        if (listing) {
+                            showListingDetail(listing);
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Render admin panel
+        function renderAdminPanel() {
+            // Calculate admin KPIs
+            const totalUsers = state.users.filter(u => u.role === 'user').length;
+            const pendingListings = state.listings.filter(l => l.status === 'pending').length;
+            const totalRevenue = state.listings
+                .filter(l => l.status === 'approved')
+                .reduce((sum, listing) => sum + listing.price, 0);
+            
+            // Update KPI values
+            document.getElementById('totalUsers').textContent = totalUsers;
+            document.getElementById('pendingListings').textContent = pendingListings;
+            document.getElementById('revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+        }
+
+        // Render user management
+        function renderUserManagement() {
+            const regularUsers = state.users.filter(u => u.role === 'user');
+            
+            let tableHTML = '';
+            
+            if (regularUsers.length > 0) {
+                tableHTML = `
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Joined</th>
+                            <th>Listings</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                `;
+                
+                regularUsers.forEach(user => {
+                    const userListings = state.listings.filter(l => l.seller === user.username);
+                    const joinedDate = new Date(user.joined).toLocaleDateString();
+                    
+                    // Check if user is suspended
+                    const isSuspended = user.suspendedUntil && user.suspendedUntil > Date.now();
+                    const statusBadge = isSuspended 
+                        ? '<span class="status-badge status-suspended"><i class="fas fa-ban"></i> Suspended</span>'
+                        : '<span class="status-badge status-approved"><i class="fas fa-check"></i> Active</span>';
+                    
+                    // Show unsuspend button if suspended, suspend button if not
+                    const suspendButton = isSuspended 
+                        ? `<button class="btn btn-success btn-small" data-action="unsuspend" data-user="${user.id}">
+                                <i class="fas fa-user-check"></i> Unsuspend
+                           </button>`
+                        : `<button class="btn btn-warning btn-small" data-action="suspend" data-user="${user.id}">
+                                <i class="fas fa-ban"></i> Suspend
+                           </button>`;
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${user.username}</td>
+                            <td>${user.email}</td>
+                            <td>${joinedDate}</td>
+                            <td>${userListings.length}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                ${suspendButton}
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody>';
+            } else {
+                tableHTML = '<p>No users to display.</p>';
+            }
+            
+            document.getElementById('usersTable').innerHTML = tableHTML;
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('#usersTable button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const userId = parseInt(this.getAttribute('data-user'));
+                    const userIndex = state.users.findIndex(u => u.id === userId);
+                    
+                    if (action === 'suspend') {
+                        if (confirm('Are you sure you want to suspend this user for 24 hours?')) {
+                            // Suspend user for 24 hours
+                            state.users[userIndex].suspendedUntil = Date.now() + (24 * 60 * 60 * 1000);
+                            localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+                            
+                            // Add audit log
+                            addAuditLog('User Suspended', state.currentUser.username, `Suspended user: ${state.users[userIndex].username}`);
+                            
+                            // Refresh table
+                            renderUserManagement();
+                            
+                            showNotification(`User ${state.users[userIndex].username} has been suspended for 24 hours.`, 'success');
+                        }
+                    } else if (action === 'unsuspend') {
+                        // Remove suspension
+                        state.users[userIndex].suspendedUntil = null;
+                        localStorage.setItem('clashmarket_users', JSON.stringify(state.users));
+                        
+                        // Add audit log
+                        addAuditLog('User Unsuspended', state.currentUser.username, `Unsuspended user: ${state.users[userIndex].username}`);
+                        
+                        // Refresh table
+                        renderUserManagement();
+                        
+                        showNotification(`User ${state.users[userIndex].username} has been unsuspended.`, 'success');
+                    }
+                });
+            });
+        }
+
+        // Render approval accounts
+        function renderApprovalAccounts() {
+            const pendingAccounts = state.listings.filter(l => l.status === 'pending');
+            
+            let tableHTML = '';
+            
+            if (pendingAccounts.length > 0) {
+                tableHTML = `
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Town Hall</th>
+                            <th>Price</th>
+                            <th>Seller</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                `;
+                
+                pendingAccounts.forEach(listing => {
+                    const submittedDate = new Date(listing.createdAt).toLocaleDateString();
+                    
+                    // Only show View Details button
+                    let actions = `
+                        <button class="btn btn-primary btn-small" data-action="view" data-listing="${listing.id}">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    `;
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${listing.title}</td>
+                            <td>${listing.townHall}</td>
+                            <td>$${listing.price}</td>
+                            <td>${listing.seller}</td>
+                            <td>${submittedDate}</td>
+                            <td>${actions}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody>';
+            } else {
+                tableHTML = '<p>No pending accounts to approve.</p>';
+            }
+            
+            document.getElementById('approvalTable').innerHTML = tableHTML;
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('#approvalTable button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const listingId = parseInt(this.getAttribute('data-listing'));
+                    
+                    if (action === 'view') {
+                        const listing = state.listings.find(l => l.id === listingId);
+                        if (listing) {
+                            showListingDetail(listing);
+                        }
+                    }
+                });
+            });
+        }
+
+        // Render archived accounts
+        function renderArchivedAccounts() {
+            const archivedAccounts = state.listings.filter(l => l.status === 'archived');
+            
+            let tableHTML = '';
+            
+            if (archivedAccounts.length > 0) {
+                tableHTML = `
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Town Hall</th>
+                            <th>Price</th>
+                            <th>Seller</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                `;
+                
+                archivedAccounts.forEach(listing => {
+                    const submittedDate = new Date(listing.createdAt).toLocaleDateString();
+                    
+                    // Only show View Details button
+                    let actions = `
+                        <button class="btn btn-primary btn-small" data-action="view" data-listing="${listing.id}">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    `;
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${listing.title}</td>
+                            <td>${listing.townHall}</td>
+                            <td>$${listing.price}</td>
+                            <td>${listing.seller}</td>
+                            <td>${submittedDate}</td>
+                            <td>${actions}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody>';
+            } else {
+                tableHTML = '<p>No archived accounts to display.</p>';
+            }
+            
+            document.getElementById('archivedTable').innerHTML = tableHTML;
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('#archivedTable button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const listingId = parseInt(this.getAttribute('data-listing'));
+                    
+                    if (action === 'view') {
+                        const listing = state.listings.find(l => l.id === listingId);
+                        if (listing) {
+                            showListingDetail(listing);
+                        }
+                    }
+                });
+            });
+        }
+
+        // Render audit logs
+        function renderAuditLogs() {
+            let logsHTML = '';
+            
+            // Sort logs by timestamp (newest first)
+            const sortedLogs = [...state.auditLogs].sort((a, b) => b.timestamp - a.timestamp);
+            
+            sortedLogs.forEach(log => {
+                const timestamp = new Date(log.timestamp).toLocaleString();
+                
+                logsHTML += `
+                    <div class="d-flex justify-between align-center mb-1" style="padding: 0.75rem 0; border-bottom: 1px solid var(--light-gray);">
+                        <div>
+                            <strong>${log.action}</strong>
+                            <div>User: ${log.user} | ${timestamp}</div>
+                            ${log.details ? `<div>Details: ${log.details}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('auditLogsList').innerHTML = logsHTML;
+        }
+
+        // Render system settings
+        function renderSystemSettings() {
+            // This would typically load existing settings
+            // For now, we'll just ensure the form is properly set up
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close"><i class="fas fa-times"></i></button>
+                </div>
+            `;
+            
+            // Add to body
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Close button event
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            });
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
